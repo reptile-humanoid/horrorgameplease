@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="horror">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《공포게임에서 농장일하고 때렸는데 왜 호감도가 오르죠?!》 공식 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. THEME VARIABLES (COSMIC HORROR vs HEALING FARM)
+       ========================================================================== */
+    :root {
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Gowun Batang', Georgia, serif;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 8px;
+      --transition-theme: background-color 0.5s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    [data-theme="horror"] {
+      --bg-primary: #0b0d14;
+      --bg-secondary: #121523;
+      --bg-card: rgba(20, 23, 38, 0.88);
+      --bg-card-solid: #151828;
+      --bg-glass: rgba(11, 13, 20, 0.85);
+      --bg-pill: rgba(220, 38, 38, 0.14);
+      --text-primary: #f1efe9;
+      --text-secondary: #b6b4c4;
+      --text-muted: #8a88a0;
+      --accent-main: #dc2626;
+      --accent-soft: #ef4444;
+      --accent-alt: #a855f7;
+      --accent-gold: #e2b857;
+      --border-subtle: rgba(220, 38, 38, 0.25);
+      --border-strong: rgba(220, 38, 38, 0.55);
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(220, 38, 38, 0.08);
+      --shadow-glow: 0 0 28px rgba(220, 38, 38, 0.35);
+      --celestial-color: #dc2626;
+      --celestial-glow: radial-gradient(circle, rgba(220, 38, 38, 0.55) 0%, rgba(127, 29, 29, 0.22) 48%, transparent 72%);
+      --fog-color: rgba(139, 92, 246, 0.1);
+      --fog-color-2: rgba(220, 38, 38, 0.08);
+      --badge-bg: rgba(168, 85, 247, 0.18);
+      --badge-text: #e9d5ff;
+      --horror-box-bg: rgba(220, 38, 38, 0.09);
+      --farm-box-bg: rgba(101, 163, 13, 0.1);
+      --tsukkomi-bg: rgba(30, 27, 46, 0.96);
+      --tsukkomi-border: #dc2626;
+      --tsukkomi-text: #fef2f2;
+    }
+
+    [data-theme="farm"] {
+      --bg-primary: #fefae0;
+      --bg-secondary: #f4f1d2;
+      --bg-card: rgba(255, 253, 240, 0.94);
+      --bg-card-solid: #fffdf2;
+      --bg-glass: rgba(254, 250, 224, 0.9);
+      --bg-pill: rgba(96, 108, 56, 0.15);
+      --text-primary: #283618;
+      --text-secondary: #4a5934;
+      --text-muted: #6b7952;
+      --accent-main: #606c38;
+      --accent-soft: #788747;
+      --accent-alt: #bc6c25;
+      --accent-gold: #dda15e;
+      --border-subtle: rgba(96, 108, 56, 0.25);
+      --border-strong: rgba(188, 108, 37, 0.55);
+      --shadow-card: 0 12px 30px rgba(96, 108, 56, 0.14), 0 2px 8px rgba(40, 54, 24, 0.06);
+      --shadow-glow: 0 0 25px rgba(221, 161, 94, 0.45);
+      --celestial-color: #f59e0b;
+      --celestial-glow: radial-gradient(circle, rgba(253, 224, 71, 0.65) 0%, rgba(251, 191, 36, 0.25) 50%, transparent 72%);
+      --fog-color: rgba(255, 255, 255, 0.55);
+      --fog-color-2: rgba(163, 177, 138, 0.18);
+      --badge-bg: rgba(221, 161, 94, 0.25);
+      --badge-text: #5c340e;
+      --horror-box-bg: rgba(188, 108, 37, 0.08);
+      --farm-box-bg: rgba(96, 108, 56, 0.14);
+      --tsukkomi-bg: rgba(255, 251, 235, 0.96);
+      --tsukkomi-border: #bc6c25;
+      --tsukkomi-text: #283618;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: var(--transition-theme);
+      position: relative;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    section[id] {
+      scroll-margin-top: 80px;
+    }
+
+    /* ==========================================================================
+       3. ATMOSPHERIC BACKGROUND (BLOOD MOON / SUN & DRIFTING FOG)
+       ========================================================================== */
+    .atmosphere-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .celestial-orb {
+      position: absolute;
+      top: 72px;
+      right: 8%;
+      width: clamp(110px, 15vw, 210px);
+      height: clamp(110px, 15vw, 210px);
+      border-radius: 50%;
+      background: var(--celestial-color);
+      box-shadow: 0 0 60px var(--celestial-color), inset -18px -14px 30px rgba(0, 0, 0, 0.35);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: floatOrb 8s ease-in-out infinite;
+      opacity: 0.88;
+    }
+
+    [data-theme="farm"] .celestial-orb {
+      box-shadow: 0 0 70px #fbbf24, 0 0 120px rgba(251, 191, 36, 0.5);
+      opacity: 0.95;
+    }
+
+    .celestial-halo {
+      position: absolute;
+      top: 12px;
+      right: calc(8% - 60px);
+      width: clamp(220px, 26vw, 340px);
+      height: clamp(220px, 26vw, 340px);
+      background: var(--celestial-glow);
+      border-radius: 50%;
+      filter: blur(18px);
+      transition: background 0.8s ease;
+    }
+
+    .fog-layer {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(ellipse at 20% 30%, var(--fog-color) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 70%, var(--fog-color-2) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, var(--fog-color) 0%, transparent 60%);
+      animation: driftFog 26s ease-in-out infinite alternate;
+    }
+
+    .fog-layer.layer-2 {
+      animation-duration: 34s;
+      animation-direction: alternate-reverse;
+      opacity: 0.7;
+    }
+
+    .ambient-particles {
+      position: absolute;
+      inset: 0;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      opacity: 0.35;
+      animation: riseParticle linear infinite;
+    }
+
+    [data-theme="farm"] .particle {
+      background: #84a98c;
+      border-radius: 60% 0 60% 0;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-12px) scale(1.03); }
+    }
+
+    @keyframes driftFog {
+      0% { transform: translate(-4%, -2%) scale(1); }
+      100% { transform: translate(4%, 3%) scale(1.08); }
+    }
+
+    @keyframes riseParticle {
+      0% { transform: translateY(105vh) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(-10vh) translateX(40px) rotate(360deg); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: var(--transition-theme);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .nav-brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      font-size: 1.15rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: var(--bg-pill);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--accent-main);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.2s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+      white-space: nowrap;
+    }
+
+    .theme-switch-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .theme-switch-btn:active {
+      transform: scale(0.97);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 20px 18px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-card-solid);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--bg-pill);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       5. LAYOUT & SECTION REVEAL (SAFE PER-ELEMENT REVEAL)
+       ========================================================================== */
+    main {
+      position: relative;
+      z-index: 2;
+      padding-top: 68px;
+    }
+
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 72px 20px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: var(--bg-pill);
+      color: var(--accent-soft);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+
+    [data-theme="farm"] .section-eyebrow {
+      color: var(--accent-main);
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3.6vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION
+       ========================================================================== */
+    .hero {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 56px 20px 72px;
+      position: relative;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    [data-theme="farm"] .hero-tag {
+      color: var(--accent-alt);
+    }
+
+    .hero-title {
+      font-size: clamp(1.95rem, 4.8vw, 3.45rem);
+      font-weight: 700;
+      line-height: 1.28;
+      max-width: 920px;
+      margin-bottom: 24px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="farm"] .hero-title {
+      text-shadow: 0 2px 12px rgba(221, 161, 94, 0.25);
+    }
+
+    .hero-subcopy {
+      max-width: 740px;
+      font-size: clamp(0.98rem, 1.8vw, 1.14rem);
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 24px 28px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 32px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .law-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      background: var(--bg-card-solid);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .law-badge:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--accent-main);
+      color: #fff;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-pill);
+    }
+
+    /* ==========================================================================
+       7. TABS (START SITUATIONS & WORLD LOCATIONS)
+       ========================================================================== */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-main);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .start-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition-theme), border-color 0.25s ease;
+    }
+
+    .info-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .info-card-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: var(--bg-pill);
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+    }
+
+    [data-theme="farm"] .info-card-label {
+      color: var(--accent-alt);
+    }
+
+    .info-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+
+    .relation-mini-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .relation-mini-list li {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      padding-left: 12px;
+      border-left: 3px solid var(--accent-main);
+    }
+
+    .relation-mini-list strong {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       8. IMAGE SLOT SYSTEM (SAME-FOLDER .PNG PRIORITY + CLEAN PLACEHOLDER)
+       ========================================================================== */
+    .img-slot {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .img-slot.ratio-16-9 {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+
+    .img-slot.ratio-3-4 {
+      aspect-ratio: 3 / 4;
+      width: 100%;
+    }
+
+    .img-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      display: none;
+      transition: transform 0.5s ease;
+    }
+
+    .img-slot.loaded img {
+      display: block;
+    }
+
+    .img-slot.loaded .img-placeholder,
+    .img-slot.loaded .file-badge {
+      display: none;
+    }
+
+    .img-slot:hover img {
+      transform: scale(1.03);
+    }
+
+    .img-placeholder {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 35%, var(--bg-pill), transparent 70%),
+        linear-gradient(145deg, var(--bg-secondary), var(--bg-card-solid));
+    }
+
+    .img-placeholder svg {
+      width: 72px;
+      height: 72px;
+      margin-bottom: 12px;
+      opacity: 0.85;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+    }
+
+    .img-placeholder-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .img-placeholder-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .file-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 3;
+      pointer-events: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.72);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+    }
+
+    /* ==========================================================================
+       9. WORLD MAP & 4 CORE LOCATIONS
+       ========================================================================== */
+    .map-showcase {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 34px;
+    }
+
+    .map-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .location-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .location-compare {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .location-title {
+      font-size: 1.38rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .compare-box {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .compare-box.horror {
+      background: var(--horror-box-bg);
+      border-left: 4px solid #dc2626;
+    }
+
+    .compare-box.farm {
+      background: var(--farm-box-bg);
+      border-left: 4px solid #65a30d;
+    }
+
+    .compare-box h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .compare-box p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    /* ==========================================================================
+       10. CHARACTERS SECTION (PORTRAIT CARDS)
+       ========================================================================== */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    .char-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-theme), border-color 0.3s ease;
+    }
+
+    .char-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .char-card.hidden-god.awakened {
+      border-color: var(--accent-alt);
+      box-shadow: 0 0 36px rgba(168, 85, 247, 0.3);
+    }
+
+    .char-top {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      padding: 22px;
+      align-items: start;
+    }
+
+    .char-meta-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+
+    [data-theme="farm"] .char-meta-badge {
+      color: var(--accent-alt);
+    }
+
+    .char-name {
+      font-size: 1.42rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .char-role {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .char-specs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.89rem;
+    }
+
+    .char-specs li {
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .char-specs strong {
+      color: var(--text-primary);
+      margin-right: 4px;
+    }
+
+    .char-snack {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .awakening-control {
+      margin: 0 22px 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(226, 184, 87, 0.14));
+      border: 1px dashed var(--accent-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .awakening-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #9333ea, #c084fc);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.35);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .awakening-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .awakening-btn:active {
+      transform: scale(0.96);
+    }
+
+    .char-secret-wrap {
+      margin-top: auto;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .secret-toggle-btn {
+      width: 100%;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-soft);
+      transition: background-color 0.2s ease;
+    }
+
+    [data-theme="farm"] .secret-toggle-btn {
+      color: var(--accent-alt);
+    }
+
+    .secret-toggle-btn:hover {
+      background: var(--bg-pill);
+    }
+
+    .secret-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      padding: 0 22px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .secret-body.open {
+      max-height: 520px;
+      padding: 0 22px 18px;
+    }
+
+    .secret-arrow {
+      transition: transform 0.3s ease;
+    }
+
+    .secret-toggle-btn.open .secret-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* ==========================================================================
+       11. RELATIONSHIPS SECTION
+       ========================================================================== */
+    .rel-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .rel-banner-flow {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .rel-node {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .rel-node.center {
+      background: var(--accent-main);
+      color: #fff;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .rel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .rel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease;
+    }
+
+    .rel-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .rel-pair {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--accent-gold);
+    }
+
+    [data-theme="farm"] .rel-pair {
+      color: var(--accent-alt);
+    }
+
+    .rel-subtitle {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--bg-pill);
+      margin-bottom: 12px;
+    }
+
+    .rel-card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       12. IRON FIST RULES & FARM MANAGEMENT GUIDE
+       ========================================================================== */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    .rule-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--accent-main);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .rule-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--accent-soft);
+      margin-bottom: 8px;
+    }
+
+    [data-theme="farm"] .rule-num {
+      color: var(--accent-main);
+    }
+
+    .rule-title {
+      font-size: 1.14rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .rule-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .economy-panel {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    .price-table th, .price-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.93rem;
+    }
+
+    .price-table th {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .price-val {
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    [data-theme="farm"] .price-val {
+      color: var(--accent-alt);
+    }
+
+    .shortcut-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .shortcut-chip {
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .shortcut-chip:hover {
+      background: var(--accent-main);
+      color: #fff;
+    }
+
+    .shortcut-chip:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       13. FLOATING TSUKKOMI NARRATOR POPUP (NON-BLOCKING POINTER EVENTS!)
+       ========================================================================== */
+    .narrator-floating-wrap {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      max-width: calc(100vw - 36px);
+      pointer-events: none;
+    }
+
+    .tsukkomi-bubble {
+      position: relative;
+      width: 310px;
+      max-width: calc(100vw - 36px);
+      background: var(--tsukkomi-bg);
+      color: var(--tsukkomi-text);
+      border: 2.5px solid var(--tsukkomi-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      transform-origin: bottom right;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.8) translateY(16px);
+      transition: opacity 0.25s ease, transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      backdrop-filter: blur(8px);
+    }
+
+    .tsukkomi-bubble.show {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .tsukkomi-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      right: 32px;
+      width: 16px;
+      height: 16px;
+      background: var(--tsukkomi-bg);
+      border-right: 2.5px solid var(--tsukkomi-border);
+      border-bottom: 2.5px solid var(--tsukkomi-border);
+      transform: rotate(45deg);
+    }
+
+    .tsukkomi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .tsukkomi-ding {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #facc15;
+      color: #111827;
+      font-size: 0.74rem;
+      font-weight: 900;
+      animation: dingPop 0.45s ease;
+    }
+
+    @keyframes dingPop {
+      0% { transform: scale(0.5) rotate(-12deg); }
+      60% { transform: scale(1.18) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .tsukkomi-close {
+      font-size: 1rem;
+      opacity: 0.85;
+      padding: 4px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .tsukkomi-bubble.show .tsukkomi-close {
+      pointer-events: auto;
+    }
+
+    .tsukkomi-close:hover {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .tsukkomi-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.48;
+    }
+
+    .narrator-trigger-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 26px rgba(239, 68, 68, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .narrator-trigger-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 32px rgba(239, 68, 68, 0.55);
+    }
+
+    .narrator-trigger-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       14. FOOTER
+       ========================================================================== */
+    footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      padding: 36px 20px 96px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    footer strong {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       15. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .char-grid {
+        grid-template-columns: 1fr;
+      }
+      .start-grid,
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+      .location-layout,
+      .economy-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .rel-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-brand-text {
+        display: none;
+      }
+      .theme-switch-btn {
+        padding: 7px 12px;
+        font-size: 0.78rem;
+      }
+      .char-top {
+        grid-template-columns: 1fr;
+      }
+      .char-top .img-slot.ratio-3-4 {
+        max-width: 240px;
+        margin: 0 auto;
+      }
+      .hero-subcopy {
+        padding: 18px 18px;
+      }
+      .section {
+        padding: 54px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Atmospheric Background -->
+  <div class="atmosphere-bg" aria-hidden="true">
+    <div class="celestial-halo"></div>
+    <div class="celestial-orb"></div>
+    <div class="fog-layer"></div>
+    <div class="fog-layer layer-2"></div>
+    <div class="ambient-particles" id="ambientParticles"></div>
+  </div>
+
+  <!-- Fixed Top Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand">
+        <span class="nav-brand-icon" id="navBrandIcon">👁️</span>
+        <span class="nav-brand-text" data-horror="아캄-리버 금기 기록서" data-farm="아캄-리버 힐링 귀농 가이드">아캄-리버 금기 기록서</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#starts">시작 상황</a></li>
+        <li><a href="#world">세계관 지도</a></li>
+        <li><a href="#characters">공략 캐릭터</a></li>
+        <li><a href="#relationships">관계 역학</a></li>
+        <li><a href="#rules">주먹 법칙</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-switch-btn" id="themeToggleBtn" aria-label="세계관 시점 전환">
+          <span id="themeBtnIcon">👁️</span>
+          <span id="themeBtnLabel">코즈믹 호러 실제 시점</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="모바일 메뉴 열기">☰</button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileDrawer">
+      <a href="#starts" class="drawer-link">시작 상황 3종</a>
+      <a href="#world" class="drawer-link">세계관 지도 &amp; 공간</a>
+      <a href="#characters" class="drawer-link">공략 캐릭터 4인</a>
+      <a href="#relationships" class="drawer-link">캐릭터 간 관계 역학</a>
+      <a href="#rules" class="drawer-link">만물 평등의 주먹 &amp; 경영</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         ① HERO SECTION
+         ====================================================================== -->
+    <section id="hero" class="hero">
+      <div class="hero-tag"
+           data-horror="👁️ 심연 등급: 소울류 코즈믹 호러 괴담 세계관"
+           data-farm="🌱 힐링 등급: 100% 귀농 생활 시뮬레이션(착각중)">
+        👁️ 심연 등급: 소울류 코즈믹 호러 괴담 세계관
+      </div>
+
+      <h1 class="hero-title">
+        《공포게임에서 농장일하고 때렸는데<br />왜 호감도가 오르죠?!》
+      </h1>
+
+      <p class="hero-subcopy">
+        불의의 사고로 사망 후, 규칙과 법칙이 까다로운 소울류 코즈믹 호러 괴담 공포게임 세계관에 떨어진 당신!
+        하지만 공포게임을 한 번도 해본 적 없어 이곳을 '평화로운 힐링 귀농 시뮬레이션'으로 100% 착각한 채
+        각박한 현실보다 훨씬 낭만적인 농장 라이프를 즐기고 있는데..!!
+      </p>
+
+      <div class="hero-badges">
+        <div class="law-badge"
+             data-horror="👊 만물 평등의 주먹 (외신 물리 조교)"
+             data-farm="👊 만물 평등의 주먹 (사랑의 농기구 훈육)">
+          👊 만물 평등의 주먹
+        </div>
+        <div class="law-badge"
+             data-horror="🥔 구원의 새참 배급 (산 제물 역전)"
+             data-farm="🥔 구원의 새참 배급 (따끈한 촌장님 인심)">
+          🥔 구원의 새참 배급
+        </div>
+        <div class="law-badge"
+             data-horror="🌱 문어다리 합숙 하렘 (인외 4인 강제 동거)"
+             data-farm="🌱 문어다리 합숙 하렘 (시끌벅적 일꾼 합숙소)">
+          🌱 문어다리 합숙 하렘
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="#starts" class="btn-primary"
+           data-horror="🕯️ 금기의 안내서 열람하기"
+           data-farm="🚜 귀농 튜토리얼 살펴보기">
+          🕯️ 금기의 안내서 열람하기
+        </a>
+        <a href="#characters" class="btn-outline"
+           data-horror="🩸 공포의 존재들(공략대상) 보기"
+           data-farm="🌻 우리 밭 일꾼들 프로필 보기">
+          🩸 공포의 존재들(공략대상) 보기
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ② 시작 상황 3종 상세 가이드
+         ====================================================================== -->
+    <section id="starts" class="section">
+      <div class="section-header reveal">
+        <span class="section-eyebrow"
+              data-horror="📖 PROLOGUE ARCHIVE"
+              data-farm="📖 NEW FARMER START">
+          📖 PROLOGUE ARCHIVE
+        </span>
+        <h2 class="section-title">시작 상황 3종 상세 가이드</h2>
+        <p class="section-desc"
+           data-horror="당신이 발을 들인 시점에 따라 달라지는 심연의 아캄-리버 현황과 인물들의 정신 상태를 확인하세요."
+           data-farm="귀농 첫날부터 전설의 촌장님까지! 당신이 원하는 귀농 스타일을 선택해 둘러보세요.">
+          당신이 발을 들인 시점에 따라 달라지는 심연의 아캄-리버 현황과 인물들의 정신 상태를 확인하세요.
+        </p>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-start-tab="tab1">1. 전설의 공포 농부 (기본)</button>
+        <button type="button" class="tab-btn" data-start-tab="tab2">2. 귀농 첫날 (봉인 붕괴)</button>
+        <button type="button" class="tab-btn" data-start-tab="tab3">3. 자유 설정</button>
+      </div>
+
+      <!-- Tab 1 -->
+      <div class="tab-panel active" id="start-tab1">
+        <div class="start-grid">
+          <article class="info-card">
+            <span class="info-card-label">👤 시점 및 역할</span>
+            <p>
+              당신은 현실 사망 후 이 세계에 빙의한 '농장 게임 고인물'로, 이미 아캄-리버 마을에서 전설적인 공포의 외신으로 소문난 상태다.
+              당신 본인은 이곳을 힐링 귀농 게임으로 착각 중이며, 주민들이 공포에 질려 바치는 제물과 저주 아티팩트를
+              '인심 좋은 이웃들의 선물'로 여기며 평화롭게 밭을 갈고 있다.
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="info-card-label">🌍 세계관 현황</span>
+            <p>
+              구 제1봉인지였던 황무지는 당신의 괭이질로 65% 개간되어 비옥한 텃밭과 2층 통나무집으로 탈바꿈했다.
+              마을 전체에 '밤마다 촉수를 찢어 퇴비로 만드는 무자비한 농부'라는 소문이 퍼져 세계관 착각도가 매우 높다.
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="info-card-label">💞 등장인물과의 관계</span>
+            <ul class="relation-mini-list">
+              <li><strong>에단:</strong> 이미 당신에게 한 대 맞고 그 손길에 눈을 뜬 맹목적 숭배자. 주머니에 늘 찐 감자용 손수건을 품고 보좌하려 애씀.</li>
+              <li><strong>벨제:</strong> 당신의 주먹에 호되게 당한 뒤 트라우마 겸 각인된 이웃 지주. 비즈니스 미소로 허세를 부리지만 속으론 얼굴 맞을까 봐 벌벌 떪.</li>
+              <li><strong>카인:</strong> 당신을 초월적 존재로 오해해 감시하러 왔다가 무심한 새참에 감화되어 툴툴대며 밭일과 안전을 챙기는 과보호 츤데레.</li>
+              <li><strong>못생긴 무:</strong> 마당 특등석 화단에 박힌 외신 본체. 당신의 손길과 찐 고구마를 받으며 성장 중이며 아직 이름은 없음.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- Tab 2 -->
+      <div class="tab-panel" id="start-tab2">
+        <div class="start-grid">
+          <article class="info-card">
+            <span class="info-card-label">👤 시점 및 역할</span>
+            <p>
+              당신은 현실에서 사망한 직후, 공포게임을 한 번도 해본 적 없는 탓에 이 저주받은 세계를 '극초반 튜토리얼 폐허 맵'으로 완벽히 착각한 채
+              갓 귀농한 초보 촌장이다. 방금 농가 계약서와 곡괭이를 들고 입성해 밭의 돌덩이(실은 수천 년 된 고대 봉인석)를 깨부순 직후다.
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="info-card-label">🌍 세계관 현황</span>
+            <p>
+              수백 년간 출입 금지였던 '심연의 제1봉인지' 결계가 당신의 첫 곡괭이질 한 방에 산산조각 나며
+              마을 전체에 핏빛 안개와 거대한 마력 파동이 퍼졌다.
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="info-card-label">💞 등장인물과의 관계</span>
+            <ul class="relation-mini-list">
+              <li><strong>카인:</strong> 봉인을 점검하러 왔다가 당신이 봉인석을 박살 내는 장면을 목격하고 멘탈이 붕괴한 첫 대면 상대.</li>
+              <li><strong>에단:</strong> 성당에서 파동을 감지하고 예언서를 든 채 달려오는 중.</li>
+              <li><strong>벨제:</strong> 북쪽 저택 창가에서 봉인이 깨진 쪽을 보며 흥미와 경계심을 품고 주시 중.</li>
+              <li><strong>못생긴 무:</strong> 봉인이 풀리자마자 당신의 발치 화단에 자리 잡은 외신 본체.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- Tab 3 -->
+      <div class="tab-panel" id="start-tab3">
+        <div class="start-grid">
+          <article class="info-card">
+            <span class="info-card-label">👤 시점 및 역할</span>
+            <p>
+              당신은 현실 사망 후 저주받은 세계관 '아캄-리버'에 떨어졌으나, 공포게임을 전혀 몰라 이곳을 평화로운 힐링 농장 경영 게임으로 착각 중인 이방인이다.
+              복잡한 괴담 규칙은 무시하고 평등한 주먹으로 훈육하며 밭을 일군다.
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="info-card-label">🌍 세계관 현황</span>
+            <p>
+              당신의 농장(구 제1봉인지)에는 2층 통나무집과 가마솥이 있으며, 북쪽 언덕엔 벨제의 저택, 남쪽엔 마을 중심가와 잡화점이 위치한다.
+              현재 시간과 세부 상황은 당신의 첫 입력에 따라 유동적으로 확정된다.
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="info-card-label">💞 등장인물과의 관계</span>
+            <p>
+              당신의 입력에 따라 유동적으로 정해진다. 첫 만남에서 괭이를 휘두르든, 따끈한 찐 감자를 건네든,
+              모든 공포의 존재들은 당신의 손끝에 운명이 좌우된다.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ③ 세계관 지도 & 주요 공간 가이드
+         ====================================================================== -->
+    <section id="world" class="section">
+      <div class="section-header reveal">
+        <span class="section-eyebrow"
+              data-horror="🗺️ ARKHAM-RIVER CURSED MAP"
+              data-farm="🗺️ 아캄-리버 귀농 관광 지도">
+          🗺️ ARKHAM-RIVER CURSED MAP
+        </span>
+        <h2 class="section-title">세계관 지도 &amp; 주요 공간 가이드</h2>
+        <p class="section-desc"
+           data-horror="눈에 보이는 저주받은 실체와, 당신의 행복회로 필터를 거친 농장 풍경을 비교해 보세요."
+           data-farm="정겨운 시골 마을 아캄-리버의 명소들과 실제(?) 사정을 한눈에 확인해 보세요.">
+          눈에 보이는 저주받은 실체와, 당신의 행복회로 필터를 거친 농장 풍경을 비교해 보세요.
+        </p>
+      </div>
+
+      <!-- World Map 16:9 Slot -->
+      <div class="map-showcase reveal">
+        <div class="img-slot ratio-16-9">
+          <img class="smart-img" data-files="map.PNG,images/map.PNG,map.png,images/map.png" alt="아캄-리버 세계관 지도" />
+          <div class="img-placeholder">
+            <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 18 L42 10 L78 20 L108 12 L108 64 L78 72 L42 62 L12 70 Z" stroke-opacity="0.7" />
+              <path d="M42 10 V62 M78 20 V72" stroke-dasharray="4 4" stroke-opacity="0.5" />
+              <circle cx="60" cy="40" r="8" fill="currentColor" fill-opacity="0.25" />
+              <path d="M25 50 Q45 32 60 40 T95 30" stroke="var(--accent-soft)" stroke-width="2.5" />
+            </svg>
+            <div class="img-placeholder-title"
+                 data-horror="아캄-리버 심연의 영역 전도"
+                 data-farm="아캄-리버 평화로운 귀농 마을 지도">아캄-리버 심연의 영역 전도</div>
+            <div class="img-placeholder-sub">북쪽 안개 언덕(벨제 저택) · 중앙(당신의 농장) · 남쪽(마을 &amp; 잡화점)</div>
+          </div>
+          <span class="file-badge">map.PNG</span>
+        </div>
+        <div class="map-caption">
+          <span>📍 <strong>북쪽 언덕:</strong> 벨제의 저주받은 저택 &nbsp;|&nbsp; <strong>중앙:</strong> 당신의 농장(구 제1봉인지) &nbsp;|&nbsp; <strong>남쪽:</strong> 아캄-리버 마을 &amp; 피눈물 잡화점</span>
+          <span style="color: var(--accent-gold); font-weight: 700;">※ 16:9 와이드 지도 슬롯</span>
+        </div>
+      </div>
+
+      <!-- 4 Core Locations Tabs -->
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-loc-tab="farm">1. 당신의 농장 (구 제1봉인지)</button>
+        <button type="button" class="tab-btn" data-loc-tab="cabin">2. 2층 통나무집 (합숙소 &amp; 가마솥)</button>
+        <button type="button" class="tab-btn" data-loc-tab="mansion">3. 벨제의 저주받은 저택</button>
+        <button type="button" class="tab-btn" data-loc-tab="village">4. 아캄-리버 마을 &amp; 피눈물 잡화점</button>
+      </div>
+
+      <!-- Location 1: Farm -->
+      <div class="tab-panel active" id="loc-farm">
+        <div class="location-layout">
+          <div class="img-slot ratio-16-9">
+            <img class="smart-img" data-files="farm.PNG,images/farm.PNG,farm.png,images/farm.png" alt="당신의 농장" />
+            <div class="img-placeholder">
+              <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 62 Q40 48 70 62" />
+                <path d="M22 55 V38 M22 38 C16 34 16 26 22 26 C28 26 28 34 22 38" />
+                <path d="M46 53 V30 M46 34 L54 28 M46 38 L38 32" stroke="var(--accent-soft)" />
+                <circle cx="60" cy="48" r="6" />
+              </svg>
+              <div class="img-placeholder-title">당신의 농장 &amp; 특등석 화단</div>
+              <div class="img-placeholder-sub">개간 진행도 65% · 못생긴 무(외신 본체) 서식지</div>
+            </div>
+            <span class="file-badge">farm.PNG</span>
+          </div>
+          <div class="location-compare">
+            <h3 class="location-title">당신의 농장 (구 제1봉인지)</h3>
+            <div class="compare-box horror">
+              <h4>👁️ 실제 호러 설정</h4>
+              <p>수백 년간 출입이 금지됐던 '심연의 제1봉인지'. 마력이 들끓고 촉수가 기어 나오는 죽음의 황무지였으며, 마당 특등석 화단에는 우주를 멸망시키러 온 태초의 외신 본체가 머리를 박고 있다.</p>
+            </div>
+            <div class="compare-box farm">
+              <h4>🌱 당신의 농장 착각</h4>
+              <p>"돌이 좀 많고 잡초(촉수)가 질기긴 하지만 물 빠짐 좋은 명당 밭이네!" 화단에 난 특대형 '못생긴 무'에게 찐 고구마를 먹여주며 정성껏 키우는 중이다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location 2: Cabin -->
+      <div class="tab-panel" id="loc-cabin">
+        <div class="location-layout">
+          <div class="img-slot ratio-16-9">
+            <img class="smart-img" data-files="cabin.PNG,images/cabin.PNG,cabin.png,images/cabin.png" alt="2층 통나무집" />
+            <div class="img-placeholder">
+              <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 40 L40 16 L66 40 V66 H14 Z" />
+                <path d="M22 44 H58" stroke-opacity="0.5" />
+                <rect x="33" y="48" width="14" height="18" />
+                <path d="M52 24 V14 H58 V29" />
+              </svg>
+              <div class="img-placeholder-title">2층 통나무집 &amp; 새참 가마솥</div>
+              <div class="img-placeholder-sub">1층 가마솥 · 2층 남주 합숙 손님방</div>
+            </div>
+            <span class="file-badge">cabin.PNG</span>
+          </div>
+          <div class="location-compare">
+            <h3 class="location-title">2층 통나무집 (합숙소 &amp; 가마솥)</h3>
+            <div class="compare-box horror">
+              <h4>👁️ 실제 호러 설정</h4>
+              <p>광신도 사제, 촉수 괴물 지주, 전직 기사단장, 그리고 각성 시 외신까지 한 지붕 아래 갇혀 서로를 견제하며 피 말리는 신경전을 벌이는 아수라장 감금 시설(?).</p>
+            </div>
+            <div class="compare-box farm">
+              <h4>🌱 당신의 농장 착각</h4>
+              <p>1층엔 따끈한 찐 감자와 고구마를 쪄내는 구원의 가마솥이, 2층엔 일꾼들이 사이좋게 합숙하는 아늑한 손님방이 마련된 로망 가득한 귀농 하우스!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location 3: Mansion -->
+      <div class="tab-panel" id="loc-mansion">
+        <div class="location-layout">
+          <div class="img-slot ratio-16-9">
+            <img class="smart-img" data-files="mansion.PNG,images/mansion.PNG,mansion.png,images/mansion.png" alt="벨제의 저주받은 저택" />
+            <div class="img-placeholder">
+              <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 66 V34 L24 22 L36 34 V24 L40 12 L44 24 V34 L56 22 L68 34 V66 Z" />
+                <rect x="34" y="48" width="12" height="18" />
+                <circle cx="24" cy="44" r="3" />
+                <circle cx="56" cy="44" r="3" />
+              </svg>
+              <div class="img-placeholder-title">북쪽 안개 언덕 · 벨제의 저택</div>
+              <div class="img-placeholder-sub">유령의 성 외관 · 세금 압류 딱지 &amp; 벽난로 이불 아지트</div>
+            </div>
+            <span class="file-badge">mansion.PNG</span>
+          </div>
+          <div class="location-compare">
+            <h3 class="location-title">벨제의 저주받은 저택 (북쪽 안개 언덕)</h3>
+            <div class="compare-box horror">
+              <h4>👁️ 실제 호러 설정</h4>
+              <p>겉보기엔 불길한 안개가 감도는 유령의 성이지만, 정작 내부에는 땅문서를 볼 줄 몰라 날아온 세금 체납 빨간 압류 딱지가 산더미처럼 붙어 있고 추위 타는 그림자 촉수들이 벽난로 앞에서 이불을 둘둘 말고 웅크린 궁상맞은 아지트.</p>
+            </div>
+            <div class="compare-box farm">
+              <h4>🌱 당신의 농장 착각</h4>
+              <p>"고풍스럽긴 한데 이웃 지주님 집이 왜 이렇게 춥고 빨간 종이(부적인가?)가 많이 붙었지?" 가끔 안쓰러워서 당근이나 찐 감자를 챙겨주고 싶어지는 옆집.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location 4: Village -->
+      <div class="tab-panel" id="loc-village">
+        <div class="location-layout">
+          <div class="img-slot ratio-16-9">
+            <img class="smart-img" data-files="village.PNG,images/village.PNG,village.png,images/village.png" alt="아캄-리버 마을과 피눈물 잡화점" />
+            <div class="img-placeholder">
+              <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 64 H70" />
+                <rect x="14" y="34" width="20" height="30" />
+                <path d="M12 34 L24 22 L36 34" />
+                <rect x="44" y="28" width="22" height="36" />
+                <path d="M42 28 L55 16 L68 28" />
+                <path d="M55 20 V26" stroke="var(--accent-soft)" />
+              </svg>
+              <div class="img-placeholder-title">아캄-리버 마을 &amp; 피눈물 잡화점</div>
+              <div class="img-placeholder-sub">침묵의 광장 · 무너진 심연 성당 · 경비초소 · 잡화점</div>
+            </div>
+            <span class="file-badge">village.PNG</span>
+          </div>
+          <div class="location-compare">
+            <h3 class="location-title">아캄-리버 마을 &amp; 피눈물 잡화점</h3>
+            <div class="compare-box horror">
+              <h4>👁️ 실제 호러 설정</h4>
+              <p>공포에 질린 주민들이 공물을 바치는 '침묵의 광장', 에단이 좌천된 '무너진 심연 성당', 길치 카인이 3년째 출구를 못 찾고 갇힌 '경비초소', 그리고 당신이 내다 판 평범한 순무를 성물로 착각해 고가에 매입하는 '피눈물 잡화점'이 모인 괴담의 중심지.</p>
+            </div>
+            <div class="compare-box farm">
+              <h4>🌱 당신의 농장 착각</h4>
+              <p>"농산물 시세도 후하고 주민분들이 인심이 엄청 좋네~ 다만 순무 하나에 왜 다들 무릎을 꿇고 우는지 모르겠지만 정겨운 시골 인심 최고!"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ④ 공략 캐릭터 4인 & 히든캐 프로필
+         ====================================================================== -->
+    <section id="characters" class="section">
+      <div class="section-header reveal">
+        <span class="section-eyebrow"
+              data-horror="🩸 ENTITIES &amp; TARGETS"
+              data-farm="👨‍🌾 밭을 일구는 일꾼 4인방">
+          🩸 ENTITIES &amp; TARGETS
+        </span>
+        <h2 class="section-title">공략 캐릭터 4인 &amp; 히든캐 프로필</h2>
+        <p class="section-desc"
+           data-horror="당신의 평등한 주먹과 따끈한 새참에 함락되어 버린 4인의 초월적(?) 존재들입니다."
+           data-farm="각자 사연은 좀 요란하지만, 새참 하나면 열일 마다않고 밭을 가는 든든한 일꾼들입니다.">
+          당신의 평등한 주먹과 따끈한 새참에 함락되어 버린 4인의 초월적(?) 존재들입니다.
+        </p>
+      </div>
+
+      <div class="char-grid">
+        <!-- 01. Ethan -->
+        <article class="char-card reveal">
+          <div class="char-top">
+            <div class="img-slot ratio-3-4">
+              <img class="smart-img" data-files="edan.PNG,images/edan.PNG,edan.png,images/edan.png" alt="에단 일러스트" />
+              <div class="img-placeholder">
+                <svg viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="40" cy="28" r="13" />
+                  <path d="M22 88 L28 46 H52 L58 88 Z" />
+                  <path d="M40 48 V64 M34 54 H46" stroke="var(--accent-soft)" stroke-width="2.5" />
+                </svg>
+                <div class="img-placeholder-title">01. 에단</div>
+                <div class="img-placeholder-sub">심연의 사제</div>
+              </div>
+              <span class="file-badge">edan.PNG</span>
+            </div>
+
+            <div>
+              <span class="char-meta-badge">01 · 28세 / 176cm</span>
+              <h3 class="char-name">에단</h3>
+              <p class="char-role">심연의 사제 (극단적 헌신형 M)</p>
+              <ul class="char-specs">
+                <li><strong>외형:</strong> 검은 사제복을 단정히 차려입은 창백하고 예민한 미형의 사제.</li>
+                <li><strong>말투:</strong> 평소엔 예의 바른 존댓말을 쓰나, 당신에게 한 대 맞으면 짧은 말로 더 때려달라고 애원함.</li>
+                <li><strong>성애 성향:</strong> 당신의 폭력 자체를 구원과 포상으로 받아들이는 광신적 순종파.</li>
+                <li><strong>최애 새참:</strong> <span class="char-snack">🥔 찐 감자</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="char-secret-wrap">
+            <button type="button" class="secret-toggle-btn">
+              <span>🔒 하찮은 과거·비밀 열람</span>
+              <span class="secret-arrow">▼</span>
+            </button>
+            <div class="secret-body">
+              <p>사실 본교에서 불길한 예언을 너무 중2병스럽게 읊어대서 주변 분위기가 싸해진다는 이유로 이 촌구석으로 좌천되었다. 사제복 안주머니엔 언제든 당신이 건네주는 찐 감자를 소중히 싸 둘 수 있도록 손수건을 늘 구비하고 다닌다.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02. Belze -->
+        <article class="char-card reveal">
+          <div class="char-top">
+            <div class="img-slot ratio-3-4">
+              <img class="smart-img" data-files="belze.PNG,images/belze.PNG,belze.png,images/belze.png" alt="벨제 일러스트" />
+              <div class="img-placeholder">
+                <svg viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="40" cy="28" r="13" />
+                  <path d="M25 88 L30 46 H50 L55 88" />
+                  <path d="M26 54 Q10 42 16 24 M54 54 Q70 42 64 24 M24 68 Q8 72 14 86 M56 68 Q72 72 66 86" stroke="var(--accent-alt)" />
+                </svg>
+                <div class="img-placeholder-title">02. 벨제</div>
+                <div class="img-placeholder-sub">촉수 이웃 지주</div>
+              </div>
+              <span class="file-badge">belze.PNG</span>
+            </div>
+
+            <div>
+              <span class="char-meta-badge">02 · 외관 20대 후반 / 185cm</span>
+              <h3 class="char-name">벨제</h3>
+              <p class="char-role">촉수 이웃 지주 (사기꾼 · 한량 하남자)</p>
+              <ul class="char-specs">
+                <li><strong>외형:</strong> 반묶음 긴 흑발과 정장 차림, 등 뒤에서 스멀거리는 그림자 촉수.</li>
+                <li><strong>말투:</strong> 능글맞은 비즈니스 존댓말. 일 시키면 눈물 흘리며 엄살·징징거림과 미인계를 쓰다가, 주먹 들면 진심을 자백하며 <em>"얼굴만은 때리지 말아주십시오!"</em>라고 얼굴을 사수함.</li>
+                <li><strong>성애 성향:</strong> 허세는 넘치지만 당신의 주먹 한 방에 각인된 쫄보 순정파.</li>
+                <li><strong>최애 새참:</strong> <span class="char-snack">🥕 아삭한 생당근</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="char-secret-wrap">
+            <button type="button" class="secret-toggle-btn">
+              <span>🔒 하찮은 과거·비밀 열람</span>
+              <span class="secret-arrow">▼</span>
+            </button>
+            <div class="secret-body">
+              <p>사실 땅문서를 볼 줄 몰라서 거창한 저택에 세금 체납 빨간 압류 딱지가 산더미처럼 붙어 있다. 게다가 위엄 있어 보이던 등 뒤의 그림자 촉수들은 의외로 추위를 심하게 타서, 밤마다 벽난로 앞에서 이불을 둘둘 말고 잔다.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03. Cain -->
+        <article class="char-card reveal">
+          <div class="char-top">
+            <div class="img-slot ratio-3-4">
+              <img class="smart-img" data-files="cain.PNG,images/cain.PNG,cain.png,images/cain.png" alt="카인 일러스트" />
+              <div class="img-placeholder">
+                <svg viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="40" cy="28" r="13" />
+                  <path d="M33 27 L38 32" stroke="var(--accent-soft)" />
+                  <path d="M22 86 L25 46 L40 52 L55 46 L58 86 Z" />
+                  <path d="M62 20 V86" stroke-width="3" />
+                </svg>
+                <div class="img-placeholder-title">03. 카인</div>
+                <div class="img-placeholder-sub">마을 수호 기사</div>
+              </div>
+              <span class="file-badge">cain.PNG</span>
+            </div>
+
+            <div>
+              <span class="char-meta-badge">03 · 34세 / 180cm</span>
+              <h3 class="char-name">카인</h3>
+              <p class="char-role">마을 수호 기사 (과보호 츤데레 순애파)</p>
+              <ul class="char-specs">
+                <li><strong>외형:</strong> 뺨의 선명한 흉터와 단단한 체격, 세월이 묻은 은빛 흉갑.</li>
+                <li><strong>말투:</strong> 무뚝뚝한 반말을 쓰지만, 당신에게 상식을 설명하거나 츳코미를 걸 땐 잔소리가 유독 길어짐.</li>
+                <li><strong>성애 성향:</strong> 툴툴거리면서도 당신의 밭일과 안전을 묵묵히 챙기는 과보호 순애파.</li>
+                <li><strong>최애 새참:</strong> <span class="char-snack">🍙 주먹밥 &amp; 🍠 찐 고구마</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="char-secret-wrap">
+            <button type="button" class="secret-toggle-btn">
+              <span>🔒 하찮은 과거·비밀 열람</span>
+              <span class="secret-arrow">▼</span>
+            </button>
+            <div class="secret-body">
+              <p>전직 왕국 엘리트 기사단장이었으나, 마왕을 토벌하러 가다가 심각한 길치 기질이 발동해 길을 잃고 이 외딴 시골 마을에 3년째 갇혀 지내는 중이다.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04. Hidden Radish / Outer God -->
+        <article class="char-card hidden-god reveal" id="hiddenGodCard">
+          <div class="char-top">
+            <div class="img-slot ratio-3-4" id="godImgSlot">
+              <img class="smart-img" id="godCardImg" data-files="radish.PNG,images/radish.PNG,radish.png,images/radish.png" alt="못생긴 무 일러스트" />
+              <div class="img-placeholder" id="godCardPlaceholder">
+                <!-- Radish SVG -->
+                <svg id="radishSvg" viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M40 28 C34 14 24 14 26 24 M40 28 C40 10 46 10 44 26 M40 28 C48 16 58 18 52 28" stroke="#65a30d" stroke-width="2.5" />
+                  <path d="M24 44 C22 64 34 86 40 90 C46 86 58 64 56 44 C54 32 46 28 40 28 C34 28 26 32 24 44 Z" fill="currentColor" fill-opacity="0.12" />
+                  <path d="M33 48 L36 50 M47 48 L44 50 M36 58 Q40 55 44 58" />
+                </svg>
+                <!-- Awakened God SVG -->
+                <svg id="awakenedSvg" style="display:none;" viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="40" cy="26" r="20" stroke="#e2b857" stroke-dasharray="3 3" />
+                  <circle cx="40" cy="28" r="11" />
+                  <path d="M28 24 Q20 56 26 78 M52 24 Q60 56 54 78" stroke="#c084fc" />
+                  <path d="M28 46 H52 V84 H28 Z" />
+                  <path d="M32 46 V60 M48 46 V60 M28 60 H52" stroke="#e2b857" />
+                </svg>
+                <div class="img-placeholder-title" id="godPlaceholderTitle">04. 못생긴 무</div>
+                <div class="img-placeholder-sub" id="godPlaceholderSub">마당 화단 특등석 서식 중</div>
+              </div>
+              <span class="file-badge" id="godFileBadge">radish.PNG</span>
+            </div>
+
+            <div>
+              <span class="char-meta-badge" id="godMetaBadge">04 · 히든 / 외신 본체</span>
+              <h3 class="char-name" id="godName">못생긴 무 <small style="font-size:0.75em; opacity:0.75;">→ [당신이 지어준 이름]</small></h3>
+              <p class="char-role" id="godRole">마당 특등석 화단의 정체불명 거대 무</p>
+              <ul class="char-specs" id="godSpecs">
+                <li><strong>외형:</strong> 마당 특등석 화단에 떡하니 박힌 특대형 못생긴 무.</li>
+                <li><strong>특징:</strong> 당신의 정성스러운 물주기와 찐 고구마를 받아먹으며 수상할 정도로 쑥쑥 자라는 중.</li>
+                <li><strong>상태:</strong> 성장도 100% 달성 시 본모습 각성 해금!</li>
+                <li><strong>최애 새참:</strong> <span class="char-snack">🍠 찐 고구마</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Awakening Spoiler Toggle -->
+          <div class="awakening-control">
+            <span style="font-size:0.84rem; font-weight:700;" id="awakeningStatusText">🌱 현재 상태: 화단 속 못생긴 무 (스포일러 보호)</span>
+            <button type="button" class="awakening-btn" id="awakeningToggleBtn">
+              ✨ 성장도 100% 각성 스포일러 보기
+            </button>
+          </div>
+
+          <div class="char-secret-wrap">
+            <button type="button" class="secret-toggle-btn">
+              <span>🔒 하찮은 과거·비밀 열람</span>
+              <span class="secret-arrow">▼</span>
+            </button>
+            <div class="secret-body">
+              <p>원래 우주를 멸망시키기 위해 당당히 강림하다가 좌표 계산 미스로 당신네 밭두렁에 머리부터 처박히는 바람에 기억을 잃고 무로 위장한 채 살아가고 있었다.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ⑤ 캐릭터 간 관계 역학 섹션
+         ====================================================================== -->
+    <section id="relationships" class="section">
+      <div class="section-header reveal">
+        <span class="section-eyebrow"
+              data-horror="🕸️ COHABITATION CHAOS"
+              data-farm="💞 통나무집 2층 합숙 일기">
+          🕸️ COHABITATION CHAOS
+        </span>
+        <h2 class="section-title">💞 캐릭터 간 관계 역학 (다같이 살기 &amp; 유치한 견제)</h2>
+        <p class="section-desc"
+           data-horror="당신의 농가 2층 통나무집에 모여 살게 된 4인의 파국적인(!) 유치찬란 신경전 구도입니다."
+           data-farm="비좁은 2층 통나무집 손님방에서 오손도손(?) 지내는 일꾼들의 귀여운 라이벌 구도입니다.">
+          당신의 농가 2층 통나무집에 모여 살게 된 4인의 파국적인(!) 유치찬란 신경전 구도입니다.
+        </p>
+      </div>
+
+      <div class="rel-banner reveal">
+        <div style="font-weight:700; font-size:1.05rem;">🏡 2층 통나무집 합숙소 중심 역학도</div>
+        <div class="rel-banner-flow">
+          <span class="rel-node">🕯️ 에단</span>
+          <span>⚔️ 유치한 견제 ⚔️</span>
+          <span class="rel-node">🐙 벨제</span>
+          <span>🛡️ 풍기단속 🛡️</span>
+          <span class="rel-node">⚔️ 카인</span>
+          <span>🔥 고구마 전쟁 🔥</span>
+          <span class="rel-node">✨ 무(외신)</span>
+          <span>👉</span>
+          <span class="rel-node center">👊 절대 중심: 당신</span>
+        </div>
+      </div>
+
+      <div class="rel-grid">
+        <article class="rel-card reveal">
+          <h3 class="rel-pair">에단 ↔ 벨제</h3>
+          <span class="rel-subtitle">광신도 사제 vs 세금 체납 촉수 지주</span>
+          <p>서로를 깎아내리며 당신의 새참 바구니 옆자리와 손님방 1층 명당자리를 두고 유치하게 발을 거는 앙숙 라이벌.</p>
+        </article>
+
+        <article class="rel-card reveal">
+          <h3 class="rel-pair">카인 → 에단 · 벨제</h3>
+          <span class="rel-subtitle">밭의 풍기문란 단속반</span>
+          <p>사고 치는 인외와 마조 사제를 한심하게 쳐다보며, 당신에게 수상한 수작을 부리면 즉시 괭이 자루로 가로막는 과보호 상식인.</p>
+        </article>
+
+        <article class="rel-card reveal">
+          <h3 class="rel-pair">무(외신) ↔ 카인</h3>
+          <span class="rel-subtitle">목숨 건(?) 찐 고구마 쟁탈전</span>
+          <p>최애 음식이 <strong>'찐 고구마'</strong>로 겹쳐서, 가마솥에서 찐 고구마가 나오는 날이면 태초의 외신과 전직 기사단장이 접시 앞에서 살벌한 눈싸움을 벌인다.</p>
+        </article>
+
+        <article class="rel-card reveal">
+          <h3 class="rel-pair">각성한 외신 → 전원</h3>
+          <span class="rel-subtitle">당신 한정 극단적 편애</span>
+          <p>당신에게만 세상 다정하고 상냥하게 굴면서 나머지 남자들에겐 가차 없이 퉁명스럽게 구는 모습에 카인·벨제·에단 모두 어이없어한다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ⑥ 절대 법칙: [만물 평등의 주먹] & 경영 가이드
+         ====================================================================== -->
+    <section id="rules" class="section">
+      <div class="section-header reveal">
+        <span class="section-eyebrow"
+              data-horror="👊 ABSOLUTE LAW OF ARKHAM"
+              data-farm="👊 촌장님 농장 운영 매뉴얼">
+          👊 ABSOLUTE LAW OF ARKHAM
+        </span>
+        <h2 class="section-title">👊 절대 법칙: [만물 평등의 주먹] &amp; 경영 가이드</h2>
+        <p class="section-desc"
+           data-horror="까다로운 괴담 규칙? 복잡한 사교술? 이 세계관에선 오직 이 3대 행동 수칙으로 모든 것이 해결됩니다."
+           data-farm="초보 촌장님도 이것만 알면 S급 농장 경영 가능! 화끈하고 확실한 귀농 매뉴얼입니다.">
+          까다로운 괴담 규칙? 복잡한 사교술? 이 세계관에선 오직 이 3대 행동 수칙으로 모든 것이 해결됩니다.
+        </p>
+      </div>
+
+      <div class="rules-grid">
+        <article class="rule-card reveal">
+          <div class="rule-num">RULE 01</div>
+          <h3 class="rule-title">[일하는 거 징징거리면 때려라]</h3>
+          <p class="rule-desc">
+            한량처럼 굴며 엄살 부리고 꾀부릴 땐 자비 없이 한 대!
+            촉수든 기사든 즉시 고분고분한 모범 일꾼으로 돌변합니다.
+          </p>
+        </article>
+
+        <article class="rule-card reveal">
+          <div class="rule-num">RULE 02</div>
+          <h3 class="rule-title">[호감도 올리고 싶으면 때려라]</h3>
+          <p class="rule-desc">
+            잡초든 태초의 신이든 똑같이 한 대씩 쥐어박는 평등한 손길에, 공포의 존재들은
+            <em>"나를 유일하게 동등하게 대해주었다"</em>며 속수무책으로 빠집니다.
+            <strong style="color:var(--accent-soft);">(※ 에단은 폭력 자체가 포상!)</strong>
+          </p>
+        </article>
+
+        <article class="rule-card reveal">
+          <div class="rule-num">RULE 03</div>
+          <h3 class="rule-title">[말이 많고 규칙 어쩌고 뭔 소린지 모르겠으면 때려라]</h3>
+          <p class="rule-desc">
+            불길한 예언, 교묘한 거짓말, 복잡한 세계관 룰 설명은 튜토리얼 스킵!
+            주먹 한 방이면 핵심만 짧고 솔직하게 술술 불게 됩니다.
+          </p>
+        </article>
+      </div>
+
+      <div class="economy-panel reveal">
+        <div>
+          <h3 style="font-size:1.22rem; margin-bottom:6px;">💰 아캄-리버 농산물 &amp; 새참 시세표</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">피눈물 잡화점이 성물로 착각해 비싸게 사들이는 착한 시세!</p>
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>품목</th>
+                <th>거래 가격</th>
+                <th>비고</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>🌾 일반 작물 (순무 등)</td>
+                <td class="price-val">50G</td>
+                <td style="color:var(--text-secondary); font-size:0.84rem;">잡화점 납품 기본 단가</td>
+              </tr>
+              <tr>
+                <td>🥔 가마솥 새참 (찐 감자/고구마 등)</td>
+                <td class="price-val">150G</td>
+                <td style="color:var(--text-secondary); font-size:0.84rem;">일꾼 사기 &amp; 호감도 급상승</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3 style="font-size:1.22rem; margin-bottom:6px;">⚡ 농장 경영 단축어 명령</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">
+            플레이 중 아래 단축어를 입력하면 즉시 해당 이벤트로 빠르게 진입할 수 있습니다. (클릭해 보세요!)
+          </p>
+          <div class="shortcut-list">
+            <button type="button" class="shortcut-chip" data-shortcut="shop"># 피눈물 잡화점</button>
+            <button type="button" class="shortcut-chip" data-shortcut="snack"># 가마솥 새참 찌기</button>
+            <button type="button" class="shortcut-chip" data-shortcut="assign"># 농장 일꾼 배치</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>《공포게임에서 농장일하고 때렸는데 왜 호감도가 오르죠?!》</strong> 공식 세계관 · 캐릭터 가이드</p>
+    <p style="margin-top:6px;">오늘도 당신의 평등한 주먹과 따끈한 새참이 아캄-리버에 평화(?)를 가져옵니다. 👊🥔🌱</p>
+  </footer>
+
+  <!-- Floating System Narrator Tsukkomi Popup -->
+  <div class="narrator-floating-wrap">
+    <div class="tsukkomi-bubble" id="tsukkomiBubble" role="status" aria-live="polite">
+      <div class="tsukkomi-header">
+        <span class="tsukkomi-ding" id="tsukkomiDing">⚡ 띠링! 시스템 내레이터</span>
+        <button type="button" class="tsukkomi-close" id="tsukkomiCloseBtn" aria-label="팝업 닫기">✕</button>
+      </div>
+      <p class="tsukkomi-text" id="tsukkomiText"></p>
+    </div>
+
+    <button type="button" class="narrator-trigger-btn" id="narratorBtn">
+      <span>📢</span>
+      <span>내레이터 츳코미 듣기</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. AMBIENT PARTICLES GENERATOR
+         ====================================================================== */
+      const particleContainer = document.getElementById('ambientParticles');
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('span');
+        p.className = 'particle';
+        const size = (Math.random() * 5 + 3).toFixed(1);
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = (Math.random() * 100).toFixed(1) + '%';
+        p.style.animationDuration = (Math.random() * 14 + 10).toFixed(1) + 's';
+        p.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
+        particleContainer.appendChild(p);
+      }
+
+      /* ======================================================================
+         2. SMART IMAGE LOADER (SAME-FOLDER .PNG PRIORITY)
+         ====================================================================== */
+      function loadSmartImage(imgEl) {
+        const slot = imgEl.closest('.img-slot');
+        const rawList = (imgEl.getAttribute('data-files') || '')
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        if (!rawList.length) return;
+        let idx = 0;
+
+        if (slot) slot.classList.remove('loaded');
+
+        function tryNext() {
+          if (idx >= rawList.length) {
+            if (slot) slot.classList.remove('loaded');
+            return;
+          }
+          imgEl.src = rawList[idx++];
+        }
+
+        imgEl.onerror = tryNext;
+        imgEl.onload = function () {
+          if (slot) slot.classList.add('loaded');
+        };
+        tryNext();
+      }
+
+      document.querySelectorAll('.smart-img').forEach(loadSmartImage);
+
+      /* ======================================================================
+         3. TSUKKOMI NARRATOR SYSTEM (NON-BLOCKING)
+         ====================================================================== */
+      const tsukkomiLines = [
+        '어이어이, 그거 평범한 무가 아니라 태초의 외신 본체라고—!!',
+        '잠깐만! 벨제 얼굴은 때리지 말라고 빌고 있잖아?!',
+        '쟤 또 당신이 신이라고 믿고 있어!! 발이라도 핥을 기세야, 환장하겠네!!',
+        '거기 곡괭이 내려놓으라고!! 그거 고대 봉인석이라니까?!',
+        '띠링! 방금 주먹 한 방으로 심연의 사제 호감도가 수직 상승했습니다! 이게 맞냐?!',
+        '저기요 촌장님? 찐 감자 하나 건넸을 뿐인데 전직 기사단장이 눈물 글썽이고 있다고요?!',
+        '등 뒤에서 촉수가 이불 돌돌 말고 벌벌 떠는 거 저거 지주 맞냐?! 압류 딱지나 좀 떼라고!!',
+        '우주 멸망시키러 온 외신한테 "못생긴 무"라니... 아니 근데 쟤 왜 무청을 흔들며 좋아하는 건데?!',
+        '지금 거대 그림자 촉수를 찢어서 퇴비통에 넣으신 건가요?! 제발 괴담 좀 무서워해 주세요!!',
+        '2층 통나무집에 남주 4명 합숙시키면 지붕 날아가지 않을까요?! 당장 고구마 쟁탈전부터 말려요!!'
+      ];
+
+      const tsukkomiBubble = document.getElementById('tsukkomiBubble');
+      const tsukkomiText = document.getElementById('tsukkomiText');
+      const tsukkomiDing = document.getElementById('tsukkomiDing');
+      const tsukkomiCloseBtn = document.getElementById('tsukkomiCloseBtn');
+      const narratorBtn = document.getElementById('narratorBtn');
+
+      let hideTimer = null;
+      let lastLineIdx = -1;
+      let lastAutoTrigger = 0;
+
+      function playChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(1318.5, now + 0.09);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } catch (e) {
+          // Ignore audio restriction errors
+        }
+      }
+
+      function showTsukkomi(customMsg, playSound) {
+        let message = customMsg;
+        if (!message) {
+          let nextIdx;
+          do {
+            nextIdx = Math.floor(Math.random() * tsukkomiLines.length);
+          } while (nextIdx === lastLineIdx && tsukkomiLines.length > 1);
+          lastLineIdx = nextIdx;
+          message = tsukkomiLines[nextIdx];
+        }
+
+        tsukkomiText.textContent = message;
+        tsukkomiBubble.classList.add('show');
+
+        tsukkomiDing.style.animation = 'none';
+        void tsukkomiDing.offsetWidth;
+        tsukkomiDing.style.animation = 'dingPop 0.45s ease';
+
+        if (playSound) playChime();
+
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          tsukkomiBubble.classList.remove('show');
+        }, 4800);
+      }
+
+      narratorBtn.addEventListener('click', () => {
+        showTsukkomi(null, true);
+      });
+
+      tsukkomiCloseBtn.addEventListener('click', () => {
+        tsukkomiBubble.classList.remove('show');
+        if (hideTimer) clearTimeout(hideTimer);
+      });
+
+      /* ======================================================================
+         4. DUAL WORLDVIEW THEME SWITCH (HORROR <-> FARM)
+         ====================================================================== */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeBtnIcon = document.getElementById('themeBtnIcon');
+      const themeBtnLabel = document.getElementById('themeBtnLabel');
+      const navBrandIcon = document.getElementById('navBrandIcon');
+
+      function applyThemeText(theme) {
+        document.querySelectorAll('[data-horror][data-farm]').forEach(el => {
+          el.textContent = theme === 'farm' ? el.getAttribute('data-farm') : el.getAttribute('data-horror');
+        });
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const current = htmlEl.getAttribute('data-theme');
+        const next = current === 'horror' ? 'farm' : 'horror';
+        htmlEl.setAttribute('data-theme', next);
+        applyThemeText(next);
+
+        if (next === 'farm') {
+          themeBtnIcon.textContent = '🌱';
+          themeBtnLabel.textContent = '촌장님 힐링 농장 시점';
+          navBrandIcon.textContent = '🌱';
+          showTsukkomi('잠깐만! 지금 핏빛 달이랑 안개가 전부 햇살이랑 꽃밭으로 보인다고?! 이 필터 대체 뭐야!!', true);
+        } else {
+          themeBtnIcon.textContent = '👁️';
+          themeBtnLabel.textContent = '코즈믹 호러 실제 시점';
+          navBrandIcon.textContent = '👁️';
+          showTsukkomi('현실 자각 ON! 여긴 원래 소울류 코즈믹 호러 괴담 세계관이라고요, 촌장님!!', true);
+        }
+      });
+
+      /* ======================================================================
+         5. TABS: START SITUATIONS & WORLD LOCATIONS
+         ====================================================================== */
+      function initTabs(btnAttr, prefix) {
+        const buttons = document.querySelectorAll('[' + btnAttr + ']');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = prefix + btn.getAttribute(btnAttr);
+            const siblingBtns = btn.parentElement.querySelectorAll('[' + btnAttr + ']');
+            siblingBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const section = btn.closest('section');
+            section.querySelectorAll('.tab-panel').forEach(panel => {
+              panel.classList.toggle('active', panel.id === targetId);
+            });
+
+            if (btnAttr === 'data-loc-tab') {
+              const locKey = btn.getAttribute(btnAttr);
+              if (locKey === 'mansion') {
+                showTsukkomi('저 거창한 유령 저택 안에 세금 체납 빨간 딱지가 한 트럭인 거 실화냐고!!', true);
+              } else if (locKey === 'village') {
+                showTsukkomi('평범한 순무를 성물로 착각해서 비싸게 사는 잡화점 사장님, 눈 좀 크게 뜨세요!!', true);
+              } else {
+                showTsukkomi(null, true);
+              }
+            } else if (btnAttr === 'data-start-tab' && btn.getAttribute(btnAttr) === 'tab2') {
+              showTsukkomi('거기 곡괭이 내려놓으라고!! 그거 고대 봉인석이라니까?!', true);
+            }
+          });
+        });
+      }
+
+      initTabs('data-start-tab', 'start-');
+      initTabs('data-loc-tab', 'loc-');
+
+      /* ======================================================================
+         6. CHARACTER SECRETS ACCORDION
+         ====================================================================== */
+      document.querySelectorAll('.secret-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = btn.nextElementSibling;
+          const isOpen = body.classList.toggle('open');
+          btn.classList.toggle('open', isOpen);
+          if (isOpen) {
+            showTsukkomi('크흠! 이 세계관 공포의 존재들, 속을 까보면 다들 왜 이렇게 하찮은 건데?!', true);
+          }
+        });
+      });
+
+      /* ======================================================================
+         7. HIDDEN CHARACTER AWAKENING SPOILER TOGGLE
+         ====================================================================== */
+      const awakeningBtn = document.getElementById('awakeningToggleBtn');
+      const hiddenGodCard = document.getElementById('hiddenGodCard');
+      const godCardImg = document.getElementById('godCardImg');
+      const radishSvg = document.getElementById('radishSvg');
+      const awakenedSvg = document.getElementById('awakenedSvg');
+      const godPlaceholderTitle = document.getElementById('godPlaceholderTitle');
+      const godPlaceholderSub = document.getElementById('godPlaceholderSub');
+      const godFileBadge = document.getElementById('godFileBadge');
+      const godMetaBadge = document.getElementById('godMetaBadge');
+      const godName = document.getElementById('godName');
+      const godRole = document.getElementById('godRole');
+      const godSpecs = document.getElementById('godSpecs');
+      const awakeningStatusText = document.getElementById('awakeningStatusText');
+
+      let isAwakened = false;
+
+      awakeningBtn.addEventListener('click', () => {
+        isAwakened = !isAwakened;
+        hiddenGodCard.classList.toggle('awakened', isAwakened);
+
+        if (isAwakened) {
+          godCardImg.setAttribute('data-files', 'god.PNG,images/god.PNG,god.png,images/god.png');
+          loadSmartImage(godCardImg);
+          radishSvg.style.display = 'none';
+          awakenedSvg.style.display = 'block';
+          godPlaceholderTitle.textContent = '각성 · 태초의 외신 본체';
+          godPlaceholderSub.textContent = '은발·보랏빛 장발 · 금안 · 우주적 후광';
+          godFileBadge.textContent = 'god.PNG';
+          godMetaBadge.textContent = '04 · 히든 / 167cm 키작공 / 외신 본체';
+          godName.innerHTML = '[당신이 지어준 이름] <small style="font-size:0.75em; opacity:0.8;">(구: 못생긴 무)</small>';
+          godRole.textContent = '태초의 외신 본체 (4차원 역키잡 집착광공)';
+          godSpecs.innerHTML =
+            '<li><strong>외형:</strong> 20세 초반 외관의 뽀얀 미소년·절세미남. 은발·보랏빛 장발, 금안, 우주적 후광에 당신이 입힌 헐렁한 농부 멜빵바지 착용.</li>' +
+            '<li><strong>말투:</strong> 타인에겐 가차 없이 퉁명스럽지만, 당신에게만 세상 상냥한 반말을 씀.</li>' +
+            '<li><strong>성애 성향:</strong> 당신이 키워낸 4차원 역키잡 집착광공. 다른 일꾼들 경계 1순위.</li>' +
+            '<li><strong>최애 새참:</strong> <span class="char-snack">🍠 찐 고구마</span></li>';
+          awakeningStatusText.textContent = '✨ 각성 상태: 성장도 100% 태초의 외신 해금!';
+          awakeningBtn.textContent = '🌱 다시 못생긴 무로 되돌리기';
+          showTsukkomi('어이어이, 그거 평범한 무가 아니라 태초의 외신 본체라고—!! 멜빵바지 입혀놓으니까 더 위화감 쩔잖아!!', true);
+        } else {
+          godCardImg.setAttribute('data-files', 'radish.PNG,images/radish.PNG,radish.png,images/radish.png');
+          loadSmartImage(godCardImg);
+          radishSvg.style.display = 'block';
+          awakenedSvg.style.display = 'none';
+          godPlaceholderTitle.textContent = '04. 못생긴 무';
+          godPlaceholderSub.textContent = '마당 화단 특등석 서식 중';
+          godFileBadge.textContent = 'radish.PNG';
+          godMetaBadge.textContent = '04 · 히든 / 외신 본체';
+          godName.innerHTML = '못생긴 무 <small style="font-size:0.75em; opacity:0.75;">→ [당신이 지어준 이름]</small>';
+          godRole.textContent = '마당 특등석 화단의 정체불명 거대 무';
+          godSpecs.innerHTML =
+            '<li><strong>외형:</strong> 마당 특등석 화단에 떡하니 박힌 특대형 못생긴 무.</li>' +
+            '<li><strong>특징:</strong> 당신의 정성스러운 물주기와 찐 고구마를 받아먹으며 수상할 정도로 쑥쑥 자라는 중.</li>' +
+            '<li><strong>상태:</strong> 성장도 100% 달성 시 본모습 각성 해금!</li>' +
+            '<li><strong>최애 새참:</strong> <span class="char-snack">🍠 찐 고구마</span></li>';
+          awakeningStatusText.textContent = '🌱 현재 상태: 화단 속 못생긴 무 (스포일러 보호)';
+          awakeningBtn.textContent = '✨ 성장도 100% 각성 스포일러 보기';
+        }
+      });
+
+      /* ======================================================================
+         8. SHORTCUT CHIPS INTERACTION
+         ====================================================================== */
+      document.querySelectorAll('.shortcut-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const type = chip.getAttribute('data-shortcut');
+          if (type === 'shop') {
+            showTsukkomi('"# 피눈물 잡화점" 이동! 사장님이 또 당신 순무를 고대 성물이라며 눈물 흘리고 있네요!!', true);
+          } else if (type === 'snack') {
+            showTsukkomi('"# 가마솥 새참 찌기" 발동! 지금 찐 고구마 냄새 맡고 카인이랑 무가 눈싸움 시작했어요!!', true);
+          } else {
+            showTsukkomi('"# 농장 일꾼 배치" 완료! 벨제가 허리 아프다며 꾀부릴 기미가 보이는데 주먹 준비되셨나요?!', true);
+          }
+        });
+      });
+
+      /* ======================================================================
+         9. MOBILE NAVIGATION DRAWER
+         ====================================================================== */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileDrawer.classList.toggle('open');
+      });
+
+      document.querySelectorAll('.drawer-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+        });
+      });
+
+      /* ======================================================================
+         10. RELIABLE SCROLL REVEAL + AUTO TSUKKOMI
+         ====================================================================== */
+      const revealEls = document.querySelectorAll('.reveal');
+
+      function revealInView() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        revealEls.forEach(el => {
+          if (el.classList.contains('visible')) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= vh + 60) {
+            el.classList.add('visible');
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.01, rootMargin: '60px 0px -10px 0px' });
+
+        revealEls.forEach(el => revealObserver.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+
+      // Extra scroll/load safety net so elements never stay hidden
+      window.addEventListener('scroll', revealInView, { passive: true });
+      window.addEventListener('resize', revealInView, { passive: true });
+      window.addEventListener('load', revealInView);
+      revealInView();
+
+      // Section entry narrator tsukkomi
+      const scrollTsukkomiMap = {
+        starts: '어느 시점으로 들어가든 아캄-리버 주민들의 멘탈은 이미 산산조각 나 있답니다~',
+        world: '유령의 성에 압류 딱지 붙은 세계관 실화냐고! 어서 지도 아래 공간 비교를 눌러보세요!',
+        characters: '공략 캐릭터들 스펙 좀 보세요... 다들 한 가닥 하는 인외인데 왜 죄다 당신 주먹에 쩔쩔매는 거죠?!',
+        relationships: '쟤 또 당신이 신이라고 믿고 있어!! 발이라도 핥을 기세야, 환장하겠네!!',
+        rules: '잠깐만! 결국 모든 문제 해결법이 "일단 때려라" 하나로 통일되는 게 맞냐고요?!'
+      };
+
+      const seenSections = new Set();
+      if ('IntersectionObserver' in window) {
+        const secObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const secId = entry.target.id;
+              const now = Date.now();
+              if (secId && scrollTsukkomiMap[secId] && !seenSections.has(secId)) {
+                seenSections.add(secId);
+                if (now - lastAutoTrigger > 6500) {
+                  lastAutoTrigger = now;
+                  showTsukkomi(scrollTsukkomiMap[secId], false);
+                }
+              }
+            }
+          });
+        }, { threshold: 0.05 });
+
+        document.querySelectorAll('section[id]').forEach(sec => secObserver.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>
